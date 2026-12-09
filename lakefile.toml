@@ -1,0 +1,12 @@
+name = "recursivePerforatedGraphs"
+version = "1.0.0"
+defaultTargets = ["RecursivePerforatedGraphs"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "RecursivePerforatedGraphs"
+roots = ["FinalHall", "Generalization", "Geometry", "HallBudget", "HallClauses", "HallClosure", "HallDual", "HallDualSpec", "HallFixedLabel", "HallGeometry", "HallMatching", "HallMaximum", "HallOriginal", "HallScope", "HallSets", "HallSpec", "MengerAdjacency", "MengerClosure", "MengerCoordinates", "MengerExact", "MengerGraph", "MengerLocal", "MengerMass", "MengerPacking", "MengerSpec", "MengerStateBlock1", "MengerStateBlock2", "MengerStateBlock3", "MengerStates", "SolutionHall", "SolutionMenger"]

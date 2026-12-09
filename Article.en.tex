@@ -1,0 +1,313 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\AtBeginDocument{\DeclareFontShape{T1}{lmr}{m}{n}{<-10> ec-lmr10 <10-12> ec-lmr10 <12-> ec-lmr12}{}}
+\usepackage[margin=23mm,top=20mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\DeclareMathSizes{12}{12}{9}{7}
+\DeclareMathSizes{10}{10}{8}{8}
+\DeclareMathSizes{11}{11}{8}{8}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}\linespread{1.02}
+\setlength{\emergencystretch}{3em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\title{Domination in Perforated and Recursive Graphs}
+\author{Timur Bakhodirkhodzhaev}
+\date{Revised 9 December 2026}
+\hypersetup{pdftitle={Domination in Perforated and Recursive Graphs},pdfauthor={Timur Bakhodirkhodzhaev},pdfkeywords={domination number; independent domination; perforated grids; Hall deficiency; Menger graphs; formal verification},pdfsubject={DOI: 10.5281/zenodo.25009801; Combinatorics; graph theory; MSC2020 05C69, 05C70, 05C85}}
+\makeatletter\long\def\@makecaption#1#2{\vskip\abovecaptionskip{\noindent\fontsize{11}{13}\selectfont\raggedright\textbf{#1.} #2\par}\vskip\belowcaptionskip}\makeatother
+\begin{document}
+\begin{center}\vspace*{-3mm}{\fontsize{21}{25}\selectfont\bfseries \makebox[0pt][c]{\raisebox{0pt}[0pt][0pt]{\setbox0=\hbox{{Domination in Perforated}}\ifdim\wd0>\linewidth\setbox2=\hbox{\special{pdf:btrans}\special{x:scale 0.85 1.15}\box0\special{pdf:etrans}}\wd2=0.85\wd2\box2\else\hbox{\special{pdf:btrans}\special{x:scale 1 1.15}\box0\special{pdf:etrans}}\fi}}\vphantom{Domination in Perforated}\\\makebox[0pt][c]{\raisebox{0pt}[0pt][0pt]{\setbox0=\hbox{{and Recursive Graphs}}\ifdim\wd0>\linewidth\setbox2=\hbox{\special{pdf:btrans}\special{x:scale 0.85 1.15}\box0\special{pdf:etrans}}\wd2=0.85\wd2\box2\else\hbox{\special{pdf:btrans}\special{x:scale 1 1.15}\box0\special{pdf:etrans}}\fi}}\vphantom{and Recursive Graphs}\par}\vspace{2mm}{\normalsize Timur Bakhodirkhodzhaev\par}\vspace{1mm}{\normalsize\href{https://orcid.org/0009-0009-0068-8582}{\underline{ORCID: 0009-0009-0068-8582}}\par}\vspace{1mm}{\small Revised 9 December 2026\quad\href{https://doi.org/10.5281/zenodo.25009801}{\underline{DOI}}\par}\end{center}\vspace{1mm}
+\par\smallskip\begingroup\leftskip=4mm\rightskip=4mm plus 1.5em\relax\fontsize{11}{13.5}\selectfont\noindent{\fontsize{12}{14}\selectfont\bfseries Abstract}\par\smallskip\noindent
+We investigate the minimum cardinalities of dominating sets and independent dominating sets in two families of finite grid graphs. In the first family, each occupied cell of an arbitrary finite square-grid mask is replaced by an eight-vertex cycle, with adjacency inherited from the integer lattice. Fixing the selected corners reduces the remaining port choices to Boolean implications. If the forced closures are consistent and, in independent mode, the chosen corners are independent, the minimum extension has size \(|C|+f+\nu(J)\), where \(C\) is the corner set, \(f\) counts forced selected ports and \(\nu(J)\) is a maximum matching in a bipartite reachability graph. Minimizing over corner labels gives both domination numbers, with an exact criterion for their equality. This reduction does not require connectedness or bounded width.\par
+For the finite Menger voxel graphs \(G_n\), defined by ternary digit restrictions and face adjacency, we prove \(\gamma(G_n)=i(G_n)=6\) for \(n=1\) and \(\gamma(G_n)=i(G_n)=4\cdot20^{n-1}+4\) for every \(n\ge2\). The upper bound is attained by an independent parity construction; the unrestricted lower bound follows from a weighted neighborhood packing and a finite local verification valid at every level.
+\par\smallskip\par\endgroup\smallskip
+
+\begingroup\renewcommand{\thefootnote}{}\footnotetext{\normalfont \textbf{Keywords:} domination number; independent domination; perforated grids; Hall deficiency; Menger graphs; formal verification. \par\textbf{MSC2020:} 05C69 (primary); 05C70, 05C85 (secondary).}\endgroup
+
+\section{Introduction and conventions}
+For a finite simple graph \(G=(V,E)\), let \(N[v]\) be the closed neighborhood of \(v\). A set \(D\subseteq V\) is dominating if \(D\cap N[v]\ne\varnothing\) for every \(v\). It is independent if no edge has both endpoints in \(D\). Write \(\gamma(G)\) and \(i(G)\) for the corresponding minimum sizes; thus \(\gamma(G)\le i(G)\). These conventions apply also to the empty graph, with both minima zero.
+
+The first family below extends the analysis of perforated block grids. The preceding work \cite{previous} gives exact row transfer for arbitrary finite masks and results on framed masks and widths. The present reduction is different: after fixing corner choices, it eliminates the entire port-selection optimization by a matching formula. Hall deficiency and the resulting gap criterion are central; the outer corner optimization is not claimed to be polynomial. The second family consists of discrete Menger sponge graphs \cite{bickle,mathworld}. The finite sequence prefix in \cite{oeis} is consistent with the formula proved here, but does not establish it at every level.
+
+Both results exploit a decomposition into local cell geometry and interactions across interfaces. The first uses exact Boolean implications, the second a construction and local packing weights. Neither result requires the other as a premise.
+
+\section{A junction and matching characterization for arbitrary masks}
+\label{sec:junction-matching}
+Consider the perforated grid graph obtained from a finite coarse mask
+\(H\subset\mathbb Z^2\) by replacing every cell \((a,b)\) by its eight
+points \((3a+u,3b+v)\), \(0\le u,v\le2\), excluding \((u,v)=(1,1)\).
+Adjacency is Manhattan distance one. Write \(B=|H|\).
+The four corners of each ring are separated by four side ports,
+indexed cyclically by \(d=0,1,2,3\) (north, east, south, west).
+
+The corner-to-corner edges decompose into disjoint junctions at the
+coarse lattice corners. A junction contains at most four available
+corners, with the induced edges of a cycle of length four.
+A junction label chooses a subset of its corners; in independent
+mode only independent subsets are permitted. Let \(C\) be the union
+of the chosen corners.
+
+For a fixed label \(C\), give each port a Boolean variable \(x_p\)
+indicating selection. If neither local corner of a port is selected,
+require selection of the port or its opposing port across the coarse
+face, when that port exists; otherwise, force the port itself. For every corner
+not dominated by the fixed corners, require selection of one of its
+two local ports. In independent mode also force every port touching
+a selected corner to zero and prohibit simultaneous selection of the
+two opposing ports. The original graph has no other edge types,
+so these clauses characterize the extensions of \(C\) exactly.
+
+Color a port \((a,b,d)\) by \((a+b+d)\bmod2\). Every binary clause
+joins opposite colors: consecutive directions differ by one modulo
+four, and crossing a face changes \(a+b\) by one and \(d\) by two.
+Let \(L,R\) denote the two colors. Put \(y_l=x_l\) for \(l\in L\)
+and \(y_r=1-x_r\) for \(r\in R\).
+Every positive clause becomes \(y_r\le y_l\), and every negative
+clause becomes \(y_l\le y_r\).
+Draw the corresponding directed implication arcs.
+Let \(U_1,U_0\) be the forced-one and forced-zero vertices in the
+\(y\)-variables, and let \(F_1\) be the forward closure of \(U_1\),
+\(F_0\) the backward closure of \(U_0\), including paths of length zero.
+For a junction-compatible label, the port constraints are feasible precisely when \(F_1\cap F_0=\varnothing\).
+Indeed, any implication-consistent assignment must respect these
+closures, and when they are disjoint the indicator of \(F_1\)
+is an assignment satisfying all forces.
+
+For a feasible label put \(U=P\setminus(F_1\cup F_0)\), where \(P\)
+is the port set, and \(L_f=L\cap U,\ R_f=R\cap U\).
+Set \(f=|F_1\cap L|+|F_0\cap R|\). Construct the bipartite graph
+\(J\) with parts \(R_f,L_f\), joining \(r,l\) whenever a directed
+path in the free implication graph leads from \(r\) to \(l\).
+Write \(\nu(J)\) for its maximum matching size.
+
+\begin{theorem}[Fixed-corner matching]\label{thm:junction-hall-fixed-label}
+For either ordinary or independent domination, the minimum size of
+a dominating set extending a feasible fixed corner label \(C\) is
+\[
+ |C|+f+\nu(J).
+\]
+The optimum extension is constructible by bipartite matching and
+implication reachability. If the forced closures intersect, the label
+has no extension.
+\end{theorem}
+\begin{proof}
+Every feasible assignment satisfies \(y_r\le y_l\) along a directed
+path, hence selects at least one endpoint of each edge of \(J\).
+Its selected free ports form a vertex cover, of size at least
+\(\nu(J)\). The forced selected ports contribute \(f\).
+
+Conversely, let \(Z\) be a minimum vertex cover of \(J\), whose size is
+\(\nu(J)\) by K\"onig's theorem \cite{diestel}. Set \(y=1\) on \(F_1\) and on the
+free vertices reachable from \(R_f\setminus Z\), and set \(y=0\)
+elsewhere. No arc leaves \(F_1\) for a free vertex or leads from a free
+vertex to \(F_0\), by their closure definitions. Thus, all implications
+and forced values hold. Each reached free left vertex lies in \(Z\),
+since otherwise the path from an unselected right vertex would give
+an uncovered edge. Each free right vertex with \(y=0\) lies in \(Z\),
+since every right vertex outside \(Z\) was a seed.
+Consequently, the selected free ports are a subset of \(Z\).
+The lower bound forces equality, and the original clause equivalence
+reconstructs the required dominating set, independent when prescribed.
+\end{proof}
+
+Define the Hall deficiency
+\[
+ \delta(J)=\max_{X\subseteq R_f}(|X|-|N_J(X)|).
+\]
+By Hall's theorem \cite{hall}, \(\nu(J)=|R_f|-\delta(J)\); thus a label admits an extension of size
+at most \(2B+d\), for any integer \(d\), if and only if it is feasible and
+\[
+ \delta(J)\ge |C|+f+|R_f|-2B-d.
+\]
+Let \(Q\) denote all corner labels, and for mode \(m\) define
+\(q_m(C)=|C|+f_m(C)+\nu(J_m(C))-2B\), taking \(+\infty\)
+for independently incompatible or infeasible labels.
+Every ordinary label is feasible (select all ports), and an independent dominating set exists by maximal independence in the finite graph. Thus, both global minima are attained. Every original dominating set has exactly one corner label.
+Therefore,
+\[
+ \gamma(G(H))-2B=\min_{C\in Q}q_g(C),\qquad
+ i(G(H))-2B=\min_{C\in Q}q_i(C).
+\]
+Put \(d_g=\min_C q_g(C)\) and \(e(C)=q_i(C)-q_g(C)\) when \(q_i(C)\) is finite,
+and \(e(C)=+\infty\) otherwise. Then
+\[
+ i(G(H))-\gamma(G(H))=
+ \min_{C\in Q}\{q_g(C)-d_g+e(C)\}.
+\]
+Each finite summand is nonnegative. Equality holds precisely when an
+ordinary-optimal label is independent at its junctions, has no path
+from a forced one to a forced zero in independent mode, and has equal
+forced-plus-matching cost in the two modes.
+
+This characterization applies to arbitrary finite masks, including
+disconnected and framed masks and masks of growing width. It removes
+all port-selection optimization for a specified corner label. The
+remaining optimization over junction labels can still be exponential;
+no polynomial-time algorithm for that outer problem is asserted.
+
+
+For example, on a single cell, fixing the sole corner \((0,0)\)
+forces the two ports \((1,2)\) and \((2,1)\). These three vertices
+form an independent dominating set; in the corresponding cycle of
+length eight, each closed neighborhood has size three, so at least
+three vertices are necessary. Both global minima are therefore three.
+This example illustrates the distinction between conditional matching
+cost and the global minimum.
+
+\section{Domination in finite Menger graphs}
+\label{sec:menger-domination}
+
+For \(n\ge1\), let \(G_n\) have vertices \(p\in\{0,\ldots,3^n-1\}^3\)
+such that at each ternary digit position at most one coordinate has
+digit \(1\). Adjacency means Manhattan distance one.
+Write \(\gamma\) for the minimum cardinality of a dominating set and
+\(i\) for the minimum cardinality of an independent dominating set.
+
+\begin{theorem}[All-level Menger domination]\label{thm:menger-exact-domination}
+For the graph just defined,
+\[
+\gamma(G_n)=i(G_n)=
+\begin{cases}
+6,&n=1,\\
+4\cdot20^{n-1}+4,&n\ge2.
+\end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+Every vertex at level \(n\ge2\) is uniquely \(3q+r\), where
+\(q\in V(G_{n-1})\) and \(r\in B=V(G_1)\). Each of the \(20^{n-1}\)
+blocks is a subdivided cube with eight corners and twelve edge midpoints.
+An interblock edge exists exactly across a coarse edge in the corresponding
+direction, with local coordinate \(0\) or \(2\) on the appropriate face;
+crossing exchanges these two digits.
+
+Select in every block the four corners having an even number of local
+digits equal to \(2\). Each midpoint has two internal corner neighbors
+of opposite parity. An unselected corner having an interblock neighbor
+has a selected corner neighbor, because crossing changes the parity.
+A corner lacking interblock neighbors is precisely a global corner.
+To see this inductively, a parent midpoint has both directions along
+its middle axis; a nonglobal parent corner has an internal direction
+in each axis and an additional external direction in at least one axis.
+Either case forces an external neighbor of every child corner.
+A global parent corner has just the three inward directions, so exactly
+one child corner has no external neighbor, namely the global corner.
+At level one the assertion holds directly.
+Add the four odd-parity global corners. They have no external neighbors
+and no selected internal neighbors. Selected corners in the original
+construction cannot be adjacent: internally there are only corner--midpoint
+edges, and across blocks parity changes. The resulting independent
+dominating set has cardinality \(4\cdot20^{n-1}+4\).
+For \(n=1\) a direct independent dominating set is
+\(\{(0,0,0),(0,0,2),(0,2,1),(2,0,1),(2,2,0),(2,2,2)\}\).
+
+For the matching lower bound, a nonnegative weight function \(w\)
+with \(\sum_{q\in N[p]}w(q)\le1\) for every \(p\) gives
+\(\gamma(G)\ge\sum_qw(q)\): the closed neighborhoods of any dominating
+set cover every vertex. At level one assign weight \(2/5\) to corners
+and \(1/5\) to midpoints; the total is \(28/5\), and all loads equal one.
+Integrality gives \(\gamma(G_1)\ge6\).
+
+For higher levels, work with integer weights \(W=12w\).
+Put weight four on every local midpoint and zero on every local corner.
+The initial block mass is 48. A corner sees three internal midpoints
+and external corners only; a midpoint sees itself, two internal corners
+and at most two external midpoints. Thus, all initial loads are at most 12.
+Let \(h=3^{n-1}\). Modify the four disjoint coarse lines
+\((x,y,z)\) with \(0\le x<h\) and \(y,z\in\{0,h-1\}\).
+All their coarse vertices belong to \(G_{n-1}\).
+Reflect local transverse coordinates \(v,t\) at the high boundary
+and sort them as \(a\le b\). For the local longitudinal coordinate \(u\)
+use class \(k=3\) at endpoints (reflect at the right endpoint);
+class \(k=0\) at interior residues \(0,2\pmod3\) (reflect at residue 2);
+and class \(k=1\) at residue 1 (replace \(u\) by \(\min(u,2-u)\)).
+The nonzero replacement weights are given by the following table;
+all unspecified entries are zero.
+
+\begin{center}
+\begin{tabular}{rrrr|r}
+\(k\)&\(u\)&\(a\)&\(b\)&\(W\)\\\hline
+0&0&0&0&6\\0&0&1&2&4\\0&1&0&2&8\\0&1&2&2&4\\0&2&0&1&3\\0&2&1&2&1\\
+1&0&0&0&6\\1&0&0&1&3\\1&0&1&2&3\\1&0&2&2&6\\1&1&0&2&6\\
+3&0&0&0&12\\3&0&1&2&6\\3&1&0&2&6\\3&2&0&1&3\\3&2&1&2&3
+\end{tabular}
+\end{center}
+
+The masses of classes \(0,1,3\) are respectively \(42,60,48\).
+Writing \(h=3s\), each modified line has two endpoints, \(s\) residue-one
+blocks and \(2s-2\) other interior blocks. Its mass is
+\(2\cdot48+60s+42(2s-2)=48h+12\).
+Thus, the total mass is \(48\cdot20^{n-1}+48\).
+
+We verify that the modified loads remain at most 12 by finite exhaustive
+integer checks with a complete all-level reduction. At \(h=3\) check
+the entire 400-vertex graph, since the neighborhoods of different lines
+may overlap. For \(h\ge9\) they do not overlap off the lines: distinct
+parallel lines are at transverse distance at least \(h-1>2\).
+A block not on or adjacent to a modified line retains the initial load
+bound. Reflections and transverse permutation reduce the other blocks
+to \((x,0,0)\) or \((x,1,0)\). For the first type, the longitudinal
+neighbors exist within the domain, and the two inward transverse
+neighbors exist exactly when \(x\bmod3\ne1\). For the second type,
+the block itself exists exactly when \(x\bmod3\ne1\); both \(y\)-neighbors
+exist, neither \(z\)-neighbor exists, and the longitudinal neighbors
+at \(x\prime=x\pm1\) exist exactly when \(0\le x\prime<h\) and \(x\prime\bmod3\ne1\). These rules follow
+from the least ternary digit; higher transverse digits are zero.
+The longitudinal class word including boundary sentinels is
+\[
+\#\,L\,1\,2\,(0\,1\,2)^{s-2}\,0\,1\,R\,\#.
+\]
+Every load depends only on the predecessor, current and successor
+classes and the coarse star. All seven possible triples are already
+present at \(s=3\): extension of the repeated word inserts only the
+three cyclic interior triples. This gives nine line and six existing
+adjacent representative blocks. Checking their twenty local vertices
+gives 300 integer loads, with histogram
+\[
+\begin{array}{c|rrrrrrr}
+\text{load}&4&5&6&7&8&10&12\\\hline
+\text{count}&18&4&30&2&42&24&180 .
+\end{array}
+\]
+For \(h=3\) the maximum is also 12. These finite checks use the
+explicit table and ordinary coordinate adjacency; their independently
+replayable certificate accompanies the proof.
+Consequently, \(W/12\) is feasible at every level, so
+\(\gamma(G_n)\ge4\cdot20^{n-1}+4\).
+Together with \(\gamma\le i\) and the independent construction this
+proves the theorem.
+\end{proof}
+The formula concerns the specified discrete voxel graph, not the
+continuous Menger sponge or other adjacency conventions. The finite
+sequence prefix recorded in OEIS A306244 \cite{oeis} is prior evidence, not the
+all-level proof. The contribution's priority is not asserted here.
+
+
+\section{Scope and reproducibility}
+The fixed-label reduction applies to any finite coarse mask with the stated Manhattan adjacency, without a connectivity or width hypothesis. Its matching cost is conditional on the corner choices; the outer optimization remains over all junction labels. The Menger result applies to the digit-restricted three-dimensional graph of Section~\ref{sec:menger-domination}, not to the continuous fractal or other adjacency conventions.
+
+The \href{https://github.com/TimurAutomation/recursive-perforated-graphs}{\underline{research repository}} and accompanying archive contain the formal Lean proofs, independent proof exports and replayable finite certificates. For the Menger lower bound, the finite load check is used together with the all-level reduction in the proof. The finite Hall tests corroborate the general matching argument rather than replace it.
+
+This work was carried out with substantial assistance from GPT-6.2.
+
+\begin{thebibliography}{9}
+\normalsize
+\setlength{\itemsep}{3pt}
+\setlength{\parskip}{0pt}
+\bibitem{hall} P. Hall, On representatives of subsets, \emph{J. London Math. Soc.} 10 (1935), 26--30. \href{https://doi.org/10.1112/jlms/s1-10.37.26}{\underline{DOI}}.
+\bibitem{diestel} R. Diestel, \emph{Graph Theory}, fifth ed., Springer, 2017, Section 2.1. \href{https://doi.org/10.1007/978-3-662-53622-3}{\underline{DOI}}.
+\bibitem{previous} T. Bakhodirkhodzhaev, \emph{Domination and Enumeration in Perforated Block Grids}, v3, 2026. \href{https://doi.org/10.5281/zenodo.24794960}{\underline{DOI}}.
+\bibitem{bickle} A. Bickle, Degrees of Menger and Sierpinski graphs, \emph{Congr. Numer.} 227 (2016), 197--208. \href{https://combinatorialpress.com/cn/vol227/}{\underline{Volume 227}}.
+\bibitem{mathworld} E. W. Weisstein, Menger Sponge Graph, MathWorld. \href{https://mathworld.wolfram.com/MengerSpongeGraph.html}{\underline{MathWorld}}.
+\bibitem{oeis} The On-Line Encyclopedia of Integer Sequences, A306244. \href{https://oeis.org/A306244}{\underline{A306244}}.
+\end{thebibliography}
+\end{document}
