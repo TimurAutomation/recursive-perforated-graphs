@@ -1,8 +1,8 @@
 import HallSpec
 import HallSets
 import Mathlib.Data.Nat.Find
-namespace M17.Spec
-open M11Geometry M11General M17.V11
+namespace RecursivePerforated.FixedCorner.Specification
+open RecursivePerforated.Geometry RecursivePerforated.General RecursivePerforated.FixedCorner
 
 theorem flip_selection (H : Finset Cell) (x : Port H → Prop) :
     portSelection H (flip (left H) (flip (left H) x))=portSelection H x := by
@@ -126,8 +126,8 @@ theorem gap_exact (H : Finset Cell) (g j : Int)
       have h := hi.2 g ⟨D,hD.1⟩
       omega
 
-end M17.Spec
-#print axioms M17.Spec.conditional_budget
-#print axioms M17.Spec.global_budget
-#print axioms M17.Spec.global_exists
-#print axioms M17.Spec.gap_exact
+end RecursivePerforated.FixedCorner.Specification
+#print axioms RecursivePerforated.FixedCorner.Specification.conditional_budget
+#print axioms RecursivePerforated.FixedCorner.Specification.global_budget
+#print axioms RecursivePerforated.FixedCorner.Specification.global_exists
+#print axioms RecursivePerforated.FixedCorner.Specification.gap_exact

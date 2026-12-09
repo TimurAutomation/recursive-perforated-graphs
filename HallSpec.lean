@@ -1,6 +1,6 @@
 import HallOriginal
-namespace M17.Spec
-open M11Geometry M11General M17.V11
+namespace RecursivePerforated.FixedCorner.Specification
+open RecursivePerforated.Geometry RecursivePerforated.General RecursivePerforated.FixedCorner
 def validLabel (H C : Finset Cell) (i : Bool) : Prop :=
   (∀ c ∈ C, c∈block H ∧ cornerResid c) ∧ (i=true → independent C)
 def A (H C : Finset Cell) (i : Bool) :=
@@ -27,4 +27,4 @@ def minimum (P : Int → Prop) (n : Int) : Prop :=
   P n ∧ ∀ k, P k → n≤k
 def labelOpt (H C : Finset Cell) (i : Bool) (k : Int) := minimum (labelHall H C i) k
 def globalOpt (H : Finset Cell) (i : Bool) (k : Int) := minimum (hallBudget H i) k
-end M17.Spec
+end RecursivePerforated.FixedCorner.Specification

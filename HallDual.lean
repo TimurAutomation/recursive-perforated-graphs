@@ -1,7 +1,7 @@
 import HallDualSpec
 import SolutionHall
-namespace M17.Spec
-open M11Geometry M11General M17.V11
+namespace RecursivePerforated.FixedCorner.Specification
+open RecursivePerforated.Geometry RecursivePerforated.General RecursivePerforated.FixedCorner
 
 noncomputable def liftSet {V : Type*} [DecidableEq V] (S X : Finset V) : Finset {v : V // v∈S} := by
   classical
@@ -115,5 +115,5 @@ theorem exact_conditional_matching (H C : Finset Cell) (i : Bool) (k : Int) :
     obtain ⟨m,hm,hle⟩ := (matching_formula H C i n).mp ((conditional_budget H C i n).mp hn)
     rwa [matching_cost_unique H C i m k hm h] at hle
 
-end M17.Spec
-#print axioms M17.Spec.exact_conditional_matching
+end RecursivePerforated.FixedCorner.Specification
+#print axioms RecursivePerforated.FixedCorner.Specification.exact_conditional_matching

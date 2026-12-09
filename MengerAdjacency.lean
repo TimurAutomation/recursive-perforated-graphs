@@ -1,5 +1,5 @@
 import MengerCoordinates
-namespace M19.V11
+namespace MengerDomination
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1500000
 
@@ -130,5 +130,5 @@ theorem original_adjacency (n : Nat) (v w : Vertex n) :
   exact ⟨fun ⟨d,h⟩ => ⟨d,(adjacency_equiv n v w d).mpr h⟩,
     fun ⟨d,h⟩ => ⟨d,(adjacency_equiv n v w d).mp h⟩⟩
 
-end M19.V11
-#print axioms M19.V11.original_adjacency
+end MengerDomination
+#print axioms MengerDomination.original_adjacency

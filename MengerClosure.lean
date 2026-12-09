@@ -2,7 +2,7 @@ import MengerGraph
 import MengerStateBlock1
 import MengerStateBlock2
 import MengerStateBlock3
-namespace M19.V11
+namespace MengerDomination
 open scoped BigOperators
 set_option maxRecDepth 10000
 
@@ -43,7 +43,7 @@ theorem all_local_ok (n : Nat) (v : Vertex n) (b : Digit) : localOK (stateAt n v
   rw [←hi]
   exact (state_check_all i b).2
 
-end M19.V11
-#print axioms M19.V11.state_check_all
-#print axioms M19.V11.reachable_state
-#print axioms M19.V11.all_local_ok
+end MengerDomination
+#print axioms MengerDomination.state_check_all
+#print axioms MengerDomination.reachable_state
+#print axioms MengerDomination.all_local_ok

@@ -1,7 +1,7 @@
 import HallSpec
 import HallMaximum
-namespace M17.Spec
-open M11Geometry M11General M17.V11
+namespace RecursivePerforated.FixedCorner.Specification
+open RecursivePerforated.Geometry RecursivePerforated.General RecursivePerforated.FixedCorner
 noncomputable def Rset (H C : Finset Cell) (i : Bool) :=
   freeRight (A H C i) (U1 H C i) (U0 H C i) (left H)
 noncomputable def Lset (H C : Finset Cell) (i : Bool) :=
@@ -19,4 +19,4 @@ def matchingCost (H C : Finset Cell) (i : Bool) (n : Int) : Prop :=
   validLabel H C i ∧ consistent (A H C i) (U1 H C i) (U0 H C i) ∧
   ∃ m : Nat, maximumMatching (J H C i) m ∧ n=(C.card:Int)+forcedCount H C i+m
 
-end M17.Spec
+end RecursivePerforated.FixedCorner.Specification

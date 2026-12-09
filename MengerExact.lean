@@ -1,6 +1,6 @@
 import MengerClosure
 import MengerPacking
-namespace M19.V11
+namespace MengerDomination
 open scoped BigOperators
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1500000
@@ -89,5 +89,5 @@ theorem exact_recursive (n : Nat) :
     (∃ D : Finset (Vertex (n+1)), dominatesSet (n+1) D ∧ independentSet (n+1) D ∧ D.card=optimum n) :=
   ⟨universal_lower n,chosenSet (n+1),chosen_dominates n,chosen_independent n,chosen_exact n⟩
 
-end M19.V11
-#print axioms M19.V11.exact_recursive
+end MengerDomination
+#print axioms MengerDomination.exact_recursive

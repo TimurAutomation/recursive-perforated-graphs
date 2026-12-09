@@ -1,7 +1,7 @@
 import HallBudget
 import Mathlib.Combinatorics.Hall.Finite
 import Mathlib.Data.Finset.Sum
-namespace M17.V11
+namespace RecursivePerforated.FixedCorner
 variable {R L : Type*} [Fintype R] [Fintype L] [DecidableEq R] [DecidableEq L]
 
 def partialMatching (J : R → L → Prop) (S : Finset R) (f : R → Option L) : Prop :=
@@ -109,5 +109,5 @@ theorem exact_matching_cover (J : R → L → Prop) [DecidableRel J] (delta : Na
   have hcard := Finset.card_le_univ X
   exact ⟨S,f,A,B,hm,hc,by dsimp [A,B] at *; omega,by dsimp [A,B] at *; omega⟩
 
-end M17.V11
-#print axioms M17.V11.exact_matching_cover
+end RecursivePerforated.FixedCorner
+#print axioms RecursivePerforated.FixedCorner.exact_matching_cover

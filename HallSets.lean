@@ -1,6 +1,6 @@
 import HallOriginal
-namespace M17.V11
-open M11Geometry M11General
+namespace RecursivePerforated.FixedCorner
+open RecursivePerforated.Geometry RecursivePerforated.General
 
 def labelOK (H C : Finset Cell) (i : Bool) : Prop :=
   (∀ c ∈ C, c∈block H ∧ cornerResid c) ∧ (i=true → independent C)
@@ -129,7 +129,7 @@ theorem junction_independent (C : Finset Cell)
   · intro h v hv w hw ha
     exact h v hv w hw (corner_edge_junction _ _ (hc v hv) (hc w hw) ha) ha
 
-end M17.V11
-#print axioms M17.V11.union_original
-#print axioms M17.V11.split_original
-#print axioms M17.V11.junction_independent
+end RecursivePerforated.FixedCorner
+#print axioms RecursivePerforated.FixedCorner.union_original
+#print axioms RecursivePerforated.FixedCorner.split_original
+#print axioms RecursivePerforated.FixedCorner.junction_independent

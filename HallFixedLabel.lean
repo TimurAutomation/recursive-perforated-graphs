@@ -1,6 +1,6 @@
 import HallClosure
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-namespace M17.V11
+namespace RecursivePerforated.FixedCorner
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def fixedSelected (arc : V → V → Prop) (U1 U0 L : V → Prop) : Finset V := by
@@ -159,5 +159,5 @@ theorem fixed_label_hall (arc : V → V → Prop) (U1 U0 L : V → Prop)
     have hle := Finset.card_le_card hX
     exact ⟨y,hy,by omega⟩
 
-end M17.V11
-#print axioms M17.V11.fixed_label_hall
+end RecursivePerforated.FixedCorner
+#print axioms RecursivePerforated.FixedCorner.fixed_label_hall

@@ -1,5 +1,5 @@
 import HallFixedLabel
-namespace M17.V11
+namespace RecursivePerforated.FixedCorner
 variable {P A : Type*}
 -- Positive demands have one or two admissible port variables.
 def unaryPos (need : A → Prop) (touch : A → P → Prop) (p : P) : Prop :=
@@ -97,6 +97,6 @@ theorem flip_exact (L pos ban : P → Prop) (pair neg : P → P → Prop)
       unfold flip chosen
       tauto
 
-end M17.V11
-#print axioms M17.V11.clauses_exact
-#print axioms M17.V11.flip_exact
+end RecursivePerforated.FixedCorner
+#print axioms RecursivePerforated.FixedCorner.clauses_exact
+#print axioms RecursivePerforated.FixedCorner.flip_exact

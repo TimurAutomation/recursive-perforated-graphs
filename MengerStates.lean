@@ -1,5 +1,5 @@
 import MengerLocal
-namespace M19.V11
+namespace MengerDomination
 open scoped BigOperators
 set_option maxRecDepth 100000
 set_option maxHeartbeats 4000000
@@ -678,6 +678,6 @@ theorem root_state_exact : tableState (0,0) = rootState := by decide
 
 theorem row0 : ∀ i : Fin 20, ∀ b : Digit, stateCheck (0,i) b := by decide
 
-end M19.V11
-#print axioms M19.V11.root_state_exact
-#print axioms M19.V11.row0
+end MengerDomination
+#print axioms MengerDomination.root_state_exact
+#print axioms MengerDomination.row0

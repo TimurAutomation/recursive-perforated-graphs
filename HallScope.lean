@@ -1,6 +1,6 @@
 import HallDual
-namespace M17.V11
-open M11Geometry M11General
+namespace RecursivePerforated.FixedCorner
+open RecursivePerforated.Geometry RecursivePerforated.General
 
 theorem reach_free_exact {V : Type*} (arc : V → V → Prop) (U1 U0 : V → Prop)
     (r l : V) (hr : free arc U1 U0 r) (hl : free arc U1 U0 l) :
@@ -53,6 +53,6 @@ theorem junction_four (H : Finset Cell) (j : Cell) :
       _ = 4 := by simp
   exact (Finset.card_le_card hs).trans hc
 
-end M17.V11
-#print axioms M17.V11.reach_free_exact
-#print axioms M17.V11.junction_four
+end RecursivePerforated.FixedCorner
+#print axioms RecursivePerforated.FixedCorner.reach_free_exact
+#print axioms RecursivePerforated.FixedCorner.junction_four

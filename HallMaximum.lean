@@ -1,6 +1,6 @@
 import HallMatching
 import Mathlib.Data.Nat.Find
-namespace M17.V11
+namespace RecursivePerforated.FixedCorner
 variable {R L : Type*} [Fintype R] [Fintype L] [DecidableEq R] [DecidableEq L]
 
 def maximumMatching (J : R → L → Prop) (n : Nat) : Prop :=
@@ -53,6 +53,6 @@ theorem matching_hall (J : R → L → Prop) [DecidableRel J] (n : Nat)
   · rintro ⟨Y,hY⟩
     have hh := hd Y
     omega
-end M17.V11
-#print axioms M17.V11.matching_exists
-#print axioms M17.V11.matching_hall
+end RecursivePerforated.FixedCorner
+#print axioms RecursivePerforated.FixedCorner.matching_exists
+#print axioms RecursivePerforated.FixedCorner.matching_hall

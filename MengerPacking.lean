@@ -1,6 +1,6 @@
 import MengerMass
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-namespace M19.V11
+namespace MengerDomination
 open scoped BigOperators
 set_option maxHeartbeats 1500000
 
@@ -84,5 +84,5 @@ theorem packing_bound (n : Nat) (D : Finset (Vertex n)) (K : Nat)
     _ ≤ ∑ _v ∈ D,K := Finset.sum_le_sum fun v _ => (closed_load_le n v).trans (hload v)
     _ = _ := by simp [Nat.mul_comm]
 
-end M19.V11
-#print axioms M19.V11.packing_bound
+end MengerDomination
+#print axioms MengerDomination.packing_bound

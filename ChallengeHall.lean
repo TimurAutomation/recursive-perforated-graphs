@@ -1,7 +1,7 @@
 import HallDualSpec
 -- Independently stated theorem about all original finite masks and all budgets.
-namespace M17.Spec
-open M11Geometry M11General M17.V11
+namespace RecursivePerforated.FixedCorner.Specification
+open RecursivePerforated.Geometry RecursivePerforated.General RecursivePerforated.FixedCorner
 theorem main :
     (∀ H C : Finset Cell, ∀ i : Bool, ∀ k : Int, hasLabel H C i k ↔ labelHall H C i k) ∧
     (∀ H C : Finset Cell, ∀ i : Bool, ∀ k : Int, minimum (hasLabel H C i) k ↔ matchingCost H C i k) ∧
@@ -16,4 +16,4 @@ theorem main :
       (g=j ↔ ∃ C, labelOpt H C false g ∧ labelOpt H C true g)) := by
 
   sorry
-end M17.Spec
+end RecursivePerforated.FixedCorner.Specification

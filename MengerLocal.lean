@@ -6,7 +6,7 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
-namespace M19.V11
+namespace MengerDomination
 open scoped BigOperators
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1500000
@@ -223,8 +223,8 @@ instance (s : State) (b : Digit) : Decidable (localOK s b) := by
   unfold localOK
   infer_instance
 
-end M19.V11
-#print axioms M19.V11.digits_exact
-#print axioms M19.V11.digit_injective
-#print axioms M19.V11.move_literal
-#print axioms M19.V11.move_reverse
+end MengerDomination
+#print axioms MengerDomination.digits_exact
+#print axioms MengerDomination.digit_injective
+#print axioms MengerDomination.move_literal
+#print axioms MengerDomination.move_reverse

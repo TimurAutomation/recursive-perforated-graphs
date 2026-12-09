@@ -1,8 +1,8 @@
 import Generalization
-namespace M17.V11
-open M11Geometry M11General
+namespace RecursivePerforated.FixedCorner
+open RecursivePerforated.Geometry RecursivePerforated.General
 
-/-- Literal corner and port classes, reusing M11's exact block geometry. -/
+/-- Literal corner and port classes, reusing the exact recursive block geometry. -/
 def cornerResid (p : Cell) : Prop := p.1%3≠1 ∧ p.2%3≠1
 def isPort (p : Cell) : Prop := portResid p.1 p.2
 def coarse (p : Cell) : Cell := (p.1/3,p.2/3)
@@ -70,9 +70,9 @@ theorem corner_ports_color (c p q : Cell) (hc : cornerResid c)
   simp only [cornerResid,isPort,portResid,adjacent,color,portSide,coarse,Prod.fst,Prod.snd,Prod.mk.injEq] at *
   rcases hne with hne | hne <;> rcases h1 with h1 | h1 <;> rcases h2 with h2 | h2 <;> split_ifs <;> omega
 
-end M17.V11
-#print axioms M17.V11.block_partition
-#print axioms M17.V11.corner_edge_junction
-#print axioms M17.V11.opposing_exact
-#print axioms M17.V11.opposing_color
-#print axioms M17.V11.corner_ports_color
+end RecursivePerforated.FixedCorner
+#print axioms RecursivePerforated.FixedCorner.block_partition
+#print axioms RecursivePerforated.FixedCorner.corner_edge_junction
+#print axioms RecursivePerforated.FixedCorner.opposing_exact
+#print axioms RecursivePerforated.FixedCorner.opposing_color
+#print axioms RecursivePerforated.FixedCorner.corner_ports_color

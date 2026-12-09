@@ -5,7 +5,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
-namespace M11Geometry
+namespace RecursivePerforated.Geometry
 
 abbrev Cell := Int × Int
 
@@ -1535,4 +1535,4 @@ theorem main : ∀ n : Nat, 2≤n → exactMinimum n (2^(3*n-2)+2) := by
 #print axioms valid_predecessor
 #print axioms valid_successor
 
-end M11Geometry
+end RecursivePerforated.Geometry

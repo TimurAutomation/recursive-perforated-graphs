@@ -1,5 +1,5 @@
 import MengerLocal
-namespace M19.V11
+namespace MengerDomination
 open scoped BigOperators
 set_option maxRecDepth 10000
 
@@ -204,10 +204,10 @@ theorem coordinates_valid (n : Nat) (v : Vertex n) : valid n (coordinates n v) :
     refine ⟨?_,hvalid⟩
     exact (digits_exact ⟨(xyz b).1,by omega⟩ ⟨(xyz b).2.1,by omega⟩ ⟨(xyz b).2.2,by omega⟩).mpr ⟨b,rfl⟩
 
-end M19.V11
-#print axioms M19.V11.vertex_card
-#print axioms M19.V11.neighbor_reverse
-#print axioms M19.V11.state_step
-#print axioms M19.V11.weight_neighbor
-#print axioms M19.V11.selected_neighbor
-#print axioms M19.V11.coordinates_valid
+end MengerDomination
+#print axioms MengerDomination.vertex_card
+#print axioms MengerDomination.neighbor_reverse
+#print axioms MengerDomination.state_step
+#print axioms MengerDomination.weight_neighbor
+#print axioms MengerDomination.selected_neighbor
+#print axioms MengerDomination.coordinates_valid

@@ -2,7 +2,7 @@ import HallClosure
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Finset.Card
 
-namespace M17.V11
+namespace RecursivePerforated.FixedCorner
 variable {R L : Type*} [Fintype R] [Fintype L] [DecidableEq R] [DecidableEq L]
 
 def neighbors (J : R → L → Prop) [DecidableRel J] (X : Finset R) : Finset L :=
@@ -68,5 +68,5 @@ theorem hall_defect_budget (J : R → L → Prop) [DecidableRel J] (k : Int) :
     have hcard := Finset.card_le_univ X
     omega
 
-end M17.V11
-#print axioms M17.V11.hall_defect_budget
+end RecursivePerforated.FixedCorner
+#print axioms RecursivePerforated.FixedCorner.hall_defect_budget

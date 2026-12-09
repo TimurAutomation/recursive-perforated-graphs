@@ -1,0 +1,16 @@
+[
+  {
+    "section": "hall",
+    "theorem": "RecursivePerforated.FixedCorner.Specification.main",
+    "solution": "FinalHall.lean",
+    "challenge": "ChallengeHall.lean",
+    "packet": "hall"
+  },
+  {
+    "section": "menger",
+    "theorem": "MengerDomination.Specification.main",
+    "solution": "SolutionMenger.lean",
+    "challenge": "ChallengeMenger.lean",
+    "packet": "menger"
+  }
+]

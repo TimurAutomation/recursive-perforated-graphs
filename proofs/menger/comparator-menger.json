@@ -2,7 +2,7 @@
   "challenge_module": "ChallengeMenger",
   "solution_module": "SolutionMenger",
   "theorem_names": [
-    "M19.Spec.main"
+    "MengerDomination.Specification.main"
   ],
   "definition_names": [],
   "permitted_axioms": [

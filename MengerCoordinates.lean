@@ -1,5 +1,5 @@
 import MengerGraph
-namespace M19.V11
+namespace MengerDomination
 set_option maxRecDepth 10000
 
 theorem coordinates_injective (n : Nat) : Function.Injective (coordinates n) := by
@@ -62,5 +62,5 @@ theorem coordinate_bijection (n : Nat) :
   · rintro ⟨v,rfl⟩
     exact coordinates_valid n v
 
-end M19.V11
-#print axioms M19.V11.coordinate_bijection
+end MengerDomination
+#print axioms MengerDomination.coordinate_bijection

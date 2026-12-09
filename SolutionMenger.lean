@@ -1,8 +1,8 @@
 import MengerSpec
 import MengerExact
 import MengerAdjacency
-namespace M19.Spec
-open M19.V11
+namespace MengerDomination.Specification
+open MengerDomination
 
 def push (n : Nat) (D : Finset (Vertex n)) : Finset Point :=
   D.image (coordinates n)
@@ -77,5 +77,5 @@ theorem main : ∀ n : Nat,
     exact ⟨push (n+1) D,push_admissible _ _,push_dominates _ _ hd,push_independent _ _ hi,
       (push_card _ _).trans hcard⟩
 
-end M19.Spec
-#print axioms M19.Spec.main
+end MengerDomination.Specification
+#print axioms MengerDomination.Specification.main

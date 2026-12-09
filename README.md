@@ -1,6 +1,6 @@
 # Domination in Perforated and Recursive Graphs
 
-Timur Bakhodirkhodzhaev · [ORCID](https://orcid.org/0009-0009-0068-8582) · Manuscript revision: 9 December 2026 · v1 · [DOI](https://doi.org/10.5281/zenodo.25009801)
+Timur Bakhodirkhodzhaev · [ORCID](https://orcid.org/0009-0009-0068-8582) · Manuscript revision: 10 December 2026 · v1.1 · [DOI](https://doi.org/10.5281/zenodo.25027697)
 
 [Full article](Article.en.pdf) · [LaTeX source](Article.en.tex) · [Source repository](https://github.com/TimurAutomation/recursive-perforated-graphs)
 
@@ -26,9 +26,11 @@ For every finite coarse mask H of eight-point rings with Manhattan adjacency, an
 
 For the discrete graph of retained ternary voxels with face adjacency, γ(G_n) = i(G_n) = 6 for n = 1, and γ(G_n) = i(G_n) = 4 × 20^(n−1) + 4 for every integer n ≥ 2. An explicit independent construction attains the unrestricted lower bound from a weighted packing certificate and the all-level local reduction. The formula is not inferred by extrapolation.
 
-## Initial release
+## Changes from the previous version
 
-Fixed-corner matching and gap characterization for arbitrary masks; exact ordinary and independent domination for all positive Menger levels.
+Updated public formal identifiers, regenerated proof exports, and added portable positive and negative verification controls. The mathematical statements and proofs are unchanged.
+
+[Previous version (v1)](https://doi.org/10.5281/zenodo.25009801).
 
 ## Reproducibility
 

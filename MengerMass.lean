@@ -1,5 +1,5 @@
 import MengerGraph
-namespace M19.V11
+namespace MengerDomination
 open scoped BigOperators
 set_option maxRecDepth 10000
 
@@ -159,8 +159,8 @@ theorem selected_count_exact (n : Nat) :
       exact (mass_facts _ (class_good n q)).2.1
     _ = _ := by simp [Finset.sum_add_distrib,odd_count,vertex_card,mul_comm]
 
-end M19.V11
-#print axioms M19.V11.global_count
-#print axioms M19.V11.delta_count
-#print axioms M19.V11.weight_mass_exact
-#print axioms M19.V11.selected_count_exact
+end MengerDomination
+#print axioms MengerDomination.global_count
+#print axioms MengerDomination.delta_count
+#print axioms MengerDomination.weight_mass_exact
+#print axioms MengerDomination.selected_count_exact

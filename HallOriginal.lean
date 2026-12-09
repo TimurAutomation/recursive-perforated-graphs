@@ -1,7 +1,7 @@
 import HallGeometry
 import HallClauses
-namespace M17.V11
-open M11Geometry M11General
+namespace RecursivePerforated.FixedCorner
+open RecursivePerforated.Geometry RecursivePerforated.General
 
 abbrev Port (H : Finset Cell) := {p : Cell // p ∈ maskPorts H}
 abbrev Receiver (H : Finset Cell) := {p : Cell // p ∈ block H}
@@ -96,5 +96,5 @@ theorem original_clause_feasible (H C : Finset Cell) (i : Bool) (y : Port H → 
   · intro p q h
     exact color_binary _ _ (opposing_color _ _ (port_res H p) (port_res H q) h.2)
 
-end M17.V11
-#print axioms M17.V11.original_clause_feasible
+end RecursivePerforated.FixedCorner
+#print axioms RecursivePerforated.FixedCorner.original_clause_feasible

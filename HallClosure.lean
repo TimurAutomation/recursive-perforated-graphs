@@ -1,7 +1,7 @@
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Tactic.NormNum
-namespace M17.V11
+namespace RecursivePerforated.FixedCorner
 variable {V : Type*}
 
 /-- Reachability includes the length-zero path and extends by one arc. -/
@@ -125,6 +125,6 @@ theorem reachability_cover_reduction (arc : V → V → Prop) (U1 U0 L R : V →
   exact ⟨coverAssignment arc U1 U0 R Z,cover_assignment_feasible arc U1 U0 R Z hc,
     cover_assignment_subset arc U1 U0 L R Z hZ⟩
 
-end M17.V11
-#print axioms M17.V11.feasible_iff_consistent
-#print axioms M17.V11.reachability_cover_reduction
+end RecursivePerforated.FixedCorner
+#print axioms RecursivePerforated.FixedCorner.feasible_iff_consistent
+#print axioms RecursivePerforated.FixedCorner.reachability_cover_reduction

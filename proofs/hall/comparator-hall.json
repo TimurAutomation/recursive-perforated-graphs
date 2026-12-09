@@ -2,7 +2,7 @@
   "challenge_module": "ChallengeHall",
   "solution_module": "FinalHall",
   "theorem_names": [
-    "M17.Spec.main"
+    "RecursivePerforated.FixedCorner.Specification.main"
   ],
   "definition_names": [],
   "permitted_axioms": [
