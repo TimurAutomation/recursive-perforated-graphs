@@ -3,7 +3,7 @@
   "@type": "SoftwareSourceCode",
   "name": "Domination in Perforated and Recursive Graphs",
   "description": "We investigate the minimum cardinalities of dominating sets and independent dominating sets in two families of finite grid graphs. In the first family, each occupied cell of an arbitrary finite square-grid mask is replaced by an eight-vertex cycle, with adjacency inherited from the integer lattice. Fixing the selected corners reduces the remaining port choices to Boolean implications. If the forced closures are consistent and, in independent mode, the chosen corners are independent, the minimum extension has size |C| + f + ν(J), where C is the corner set, f counts forced selected ports and ν(J) is a maximum matching in a bipartite reachability graph. Minimizing over corner labels gives both domination numbers, with an exact criterion for their equality. This reduction does not require connectedness or bounded width.\n\nFor the finite Menger voxel graphs G_n, defined by ternary digit restrictions and face adjacency, we prove γ(G_n) = i(G_n) = 6 for n = 1 and γ(G_n) = i(G_n) = 4 × 20^(n−1) + 4 for every n ≥ 2. The upper bound is attained by an independent parity construction; the unrestricted lower bound follows from a weighted neighborhood packing and a finite local verification valid at every level.",
-  "version": "v1.1",
+  "version": "v3",
   "author": [
     {
       "@type": "Person",
@@ -28,9 +28,8 @@
   "referencePublication": {
     "@type": "ScholarlyArticle",
     "name": "Domination in Perforated and Recursive Graphs",
-    "identifier": "10.5281/zenodo.25027697",
-    "url": "https://doi.org/10.5281/zenodo.25027697",
-    "version": "v1.1",
+    "url": "https://doi.org/10.5281/zenodo.25116925",
+    "version": "v3",
     "creativeWorkStatus": "Preprint",
     "author": [
       {
@@ -38,6 +37,7 @@
         "name": "Timur Bakhodirkhodzhaev",
         "@id": "https://orcid.org/0009-0009-0068-8582"
       }
-    ]
+    ],
+    "identifier": "10.5281/zenodo.25116925"
   }
 }

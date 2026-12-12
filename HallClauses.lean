@@ -1,4 +1,9 @@
-import HallFixedLabel
+module
+
+public import HallFixedLabel
+
+@[expose] public section
+
 namespace RecursivePerforated.FixedCorner
 variable {P A : Type*}
 -- Positive demands have one or two admissible port variables.

@@ -1,0 +1,105 @@
+{
+  "AdmittedSolutionHall": [],
+  "AdmittedSolutionMenger": [],
+  "ChallengeHall": [],
+  "ChallengeMenger": [],
+  "FinalHall": [
+    "HallScope"
+  ],
+  "Generalization": [
+    "Geometry"
+  ],
+  "Geometry": [],
+  "HallBudget": [
+    "HallClosure"
+  ],
+  "HallClauses": [
+    "HallFixedLabel"
+  ],
+  "HallClosure": [],
+  "HallDual": [
+    "HallDualSpec",
+    "SolutionHall"
+  ],
+  "HallDualSpec": [
+    "HallMaximum",
+    "HallSpec"
+  ],
+  "HallFixedLabel": [
+    "HallClosure"
+  ],
+  "HallGeometry": [
+    "Generalization"
+  ],
+  "HallMatching": [
+    "HallBudget"
+  ],
+  "HallMaximum": [
+    "HallMatching"
+  ],
+  "HallOriginal": [
+    "HallClauses",
+    "HallGeometry"
+  ],
+  "HallScope": [
+    "HallDual"
+  ],
+  "HallSets": [
+    "HallOriginal"
+  ],
+  "HallSpec": [
+    "HallOriginal"
+  ],
+  "MengerAdjacency": [
+    "MengerCoordinates"
+  ],
+  "MengerClosure": [
+    "MengerGraph",
+    "MengerStateBlock1",
+    "MengerStateBlock2",
+    "MengerStateBlock3"
+  ],
+  "MengerCoordinates": [
+    "MengerGraph"
+  ],
+  "MengerExact": [
+    "MengerClosure",
+    "MengerPacking"
+  ],
+  "MengerGraph": [
+    "MengerLocal"
+  ],
+  "MengerLocal": [],
+  "MengerMass": [
+    "MengerGraph"
+  ],
+  "MengerPacking": [
+    "MengerMass"
+  ],
+  "MengerSpec": [
+    "MengerGraph"
+  ],
+  "MengerStateBlock1": [
+    "MengerStates"
+  ],
+  "MengerStateBlock2": [
+    "MengerStates"
+  ],
+  "MengerStateBlock3": [
+    "MengerStates"
+  ],
+  "MengerStates": [
+    "MengerLocal"
+  ],
+  "SolutionHall": [
+    "HallSets",
+    "HallSpec"
+  ],
+  "SolutionMenger": [
+    "MengerAdjacency",
+    "MengerExact",
+    "MengerSpec"
+  ],
+  "WrongChallengeHall": [],
+  "WrongChallengeMenger": []
+}

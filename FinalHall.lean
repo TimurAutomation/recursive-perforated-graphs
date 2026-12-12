@@ -1,4 +1,9 @@
-import HallScope
+module
+
+public import HallScope
+
+@[expose] public section
+
 namespace RecursivePerforated.FixedCorner.Specification
 open RecursivePerforated.Geometry RecursivePerforated.General RecursivePerforated.FixedCorner
 theorem main :

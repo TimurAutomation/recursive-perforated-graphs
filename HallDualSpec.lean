@@ -1,5 +1,10 @@
-import HallSpec
-import HallMaximum
+module
+
+public import HallSpec
+public import HallMaximum
+
+@[expose] public section
+
 namespace RecursivePerforated.FixedCorner.Specification
 open RecursivePerforated.Geometry RecursivePerforated.General RecursivePerforated.FixedCorner
 noncomputable def Rset (H C : Finset Cell) (i : Bool) :=

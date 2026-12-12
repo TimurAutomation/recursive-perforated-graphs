@@ -1,6 +1,11 @@
-import MengerSpec
-import MengerExact
-import MengerAdjacency
+module
+
+public import MengerSpec
+public import MengerExact
+public import MengerAdjacency
+
+@[expose] public section
+
 namespace MengerDomination.Specification
 open MengerDomination
 

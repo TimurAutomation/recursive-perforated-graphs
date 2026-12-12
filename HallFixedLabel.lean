@@ -1,5 +1,10 @@
-import HallClosure
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import HallClosure
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+@[expose] public section
+
 namespace RecursivePerforated.FixedCorner
 variable {V : Type*} [Fintype V] [DecidableEq V]
 

@@ -1,5 +1,10 @@
-import HallMatching
-import Mathlib.Data.Nat.Find
+module
+
+public import HallMatching
+public import Mathlib.Data.Nat.Find
+
+@[expose] public section
+
 namespace RecursivePerforated.FixedCorner
 variable {R L : Type*} [Fintype R] [Fintype L] [DecidableEq R] [DecidableEq L]
 

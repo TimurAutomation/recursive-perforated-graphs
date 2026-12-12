@@ -1,7 +1,12 @@
-import MengerGraph
-import MengerStateBlock1
-import MengerStateBlock2
-import MengerStateBlock3
+module
+
+public import MengerGraph
+public import MengerStateBlock1
+public import MengerStateBlock2
+public import MengerStateBlock3
+
+@[expose] public section
+
 namespace MengerDomination
 open scoped BigOperators
 set_option maxRecDepth 10000

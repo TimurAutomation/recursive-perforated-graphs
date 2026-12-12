@@ -1,4 +1,9 @@
-import MengerGraph
+module
+
+public import MengerGraph
+
+@[expose] public section
+
 namespace MengerDomination
 set_option maxRecDepth 10000
 

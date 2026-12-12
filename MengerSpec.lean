@@ -1,4 +1,9 @@
-import MengerGraph
+module
+
+public import MengerGraph
+
+@[expose] public section
+
 namespace MengerDomination.Specification
 abbrev Point := Nat × Nat × Nat
 /-- Literal ternary-digit vertex membership. -/

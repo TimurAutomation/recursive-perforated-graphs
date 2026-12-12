@@ -1,0 +1,70 @@
+version: v0.4
+project:
+  name: Domination in Perforated and Recursive Graphs
+  description: Formal verification of the fixed-corner Hall matching characterization
+    for arbitrary finite perforated square-grid masks and exact ordinary and independent
+    domination numbers of finite Menger voxel graphs.
+  authors:
+  - Timur Bakhodirkhodzhaev
+  responsible_maintainers:
+  - Timur Bakhodirkhodzhaev
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C69
+  - 05C70
+  - 05C85
+sources:
+- title: Domination in Perforated and Recursive Graphs
+  authors:
+  - Timur Bakhodirkhodzhaev
+  id: https://doi.org/10.5281/zenodo.25027697
+  type: paper
+  relationship: formalizes
+  note: Predecessor article v1.1; mathematical claims unchanged.
+- title: OEIS A306244
+  id: https://oeis.org/A306244
+  relationship: background
+  note: Known sequence prefix for Menger domination; no first-discovery claim for
+    those values.
+- title: Domination and Enumeration in Perforated Block Grids
+  id: https://doi.org/10.5281/zenodo.24794960
+  relationship: background
+status:
+  scope: Verified module-system adaptation of two previously accepted formal theorems. Hall result includes all six original
+    conjuncts; Menger includes lower bound for all admissible sets and exact independent
+    attainment.
+  main_results:
+  - declaration: RecursivePerforated.FixedCorner.Specification.main
+    file: FinalHall.lean
+    comparator_config: verification/comparator-hall.json
+  - declaration: MengerDomination.Specification.main
+    file: SolutionMenger.lean
+    comparator_config: verification/comparator-menger.json
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2
+    framework: ChatGPT and local Lean tools
+    role: AI-assisted mathematics, proof formalization, source port and checking;
+      author responsible for scientific work.
+  notes: No reconstructed global time or cost.
+review:
+  status: agent-reviewed
+  notes: The module-system source passed Lean 4.36.0 (37 modules) and independent Comparator in both kernels; four negative controls were rejected. No Palomar editorial review is claimed.
+fidelity:
+  divergences: No intended mathematical changes. Independent Challenge files restate
+    literal definitions from the published formal source; equivalence of the changed
+    Lean environments was checked by Comparator. Menger n+1 indexing represents
+    level n+1; no statement about level zero. Hall exact conditional budget/matching
+    and global optimization, not a polynomial algorithm over all labels.
+limitations:
+- No external Palomar acceptance claimed. Independent human peer review is not claimed.
+alignment:
+  notes: Both complete original theorem statements are independently restated in the
+    two Challenge modules; no source proof is imported. The Hall statement includes
+    all six conjuncts. The Menger statement uses positive levels n+1. Changed formal
+    source passed independent comparison.

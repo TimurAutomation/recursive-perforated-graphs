@@ -1,4 +1,9 @@
-import Generalization
+module
+
+public import Generalization
+
+@[expose] public section
+
 namespace RecursivePerforated.FixedCorner
 open RecursivePerforated.Geometry RecursivePerforated.General
 

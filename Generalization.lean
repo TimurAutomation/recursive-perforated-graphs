@@ -1,4 +1,9 @@
-import Geometry
+module
+
+public import Geometry
+
+@[expose] public section
+
 
 namespace RecursivePerforated.General
 open RecursivePerforated.Geometry

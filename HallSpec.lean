@@ -1,4 +1,9 @@
-import HallOriginal
+module
+
+public import HallOriginal
+
+@[expose] public section
+
 namespace RecursivePerforated.FixedCorner.Specification
 open RecursivePerforated.Geometry RecursivePerforated.General RecursivePerforated.FixedCorner
 def validLabel (H C : Finset Cell) (i : Bool) : Prop :=

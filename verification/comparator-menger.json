@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ChallengeMenger",
+  "solution_module": "SolutionMenger",
+  "theorem_names": [
+    "MengerDomination.Specification.main"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

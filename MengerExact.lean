@@ -1,5 +1,10 @@
-import MengerClosure
-import MengerPacking
+module
+
+public import MengerClosure
+public import MengerPacking
+
+@[expose] public section
+
 namespace MengerDomination
 open scoped BigOperators
 set_option maxRecDepth 10000

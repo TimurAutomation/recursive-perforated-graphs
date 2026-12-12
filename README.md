@@ -1,6 +1,6 @@
 # Domination in Perforated and Recursive Graphs
 
-Timur Bakhodirkhodzhaev · [ORCID](https://orcid.org/0009-0009-0068-8582) · Manuscript revision: 10 December 2026 · v1.1 · [DOI](https://doi.org/10.5281/zenodo.25027697)
+Timur Bakhodirkhodzhaev · [ORCID](https://orcid.org/0009-0009-0068-8582) · Manuscript revision: 12 December 2026 · v3 · [DOI: 10.5281/zenodo.25116925](https://doi.org/10.5281/zenodo.25116925)
 
 [Full article](Article.en.pdf) · [LaTeX source](Article.en.tex) · [Source repository](https://github.com/TimurAutomation/recursive-perforated-graphs)
 
@@ -28,13 +28,13 @@ For the discrete graph of retained ternary voxels with face adjacency, γ(G_n) =
 
 ## Changes from the previous version
 
-Updated public formal identifiers, regenerated proof exports, and added portable positive and negative verification controls. The mathematical statements and proofs are unchanged.
+Standalone Challenge and Solution module-system verification, regenerated exact proof exports and rejection controls; the mathematical statements are unchanged.
 
-[Previous version (v1)](https://doi.org/10.5281/zenodo.25009801).
+[Previous version (v1.1)](https://doi.org/10.5281/zenodo.25027697).
 
 ## Reproducibility
 
-Lean 4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. The source-lock.json file binds the exact 33 source modules. Run lake build with the pinned dependency lock. The two challenge files are intentionally admitted statement oracles, excluded from the default proof build. See [formal verification instructions](REPRODUCIBILITY.md) for proof exports, comparison configuration, independent certificate checks and source attribution. The accepted formal and independent comparator checks are distinct from human peer review.
+Lean 4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. The source-lock.json file binds all 37 source modules. Run lake build with the pinned dependency lock. The library includes two intentionally admitted standalone statement oracles; neither is imported by a solution root, and the negative fixtures are excluded. A successful build alone is not proof acceptance. See [formal verification instructions](REPRODUCIBILITY.md) for proof exports, comparison configuration, independent certificate checks and source attribution. The accepted formal and independent comparator checks are distinct from human peer review.
 
 ## Rights and AI assistance
 

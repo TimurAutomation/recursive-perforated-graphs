@@ -1,5 +1,10 @@
-import MengerMass
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import MengerMass
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+@[expose] public section
+
 namespace MengerDomination
 open scoped BigOperators
 set_option maxHeartbeats 1500000

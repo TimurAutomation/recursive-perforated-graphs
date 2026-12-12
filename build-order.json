@@ -1,0 +1,14 @@
+{
+  "hall": [
+    "ChallengeHall",
+    "FinalHall",
+    "WrongChallengeHall",
+    "AdmittedSolutionHall"
+  ],
+  "menger": [
+    "ChallengeMenger",
+    "SolutionMenger",
+    "WrongChallengeMenger",
+    "AdmittedSolutionMenger"
+  ]
+}

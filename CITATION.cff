@@ -6,7 +6,7 @@ authors:
   - family-names: Bakhodirkhodzhaev
     given-names: Timur
     orcid: "https://orcid.org/0009-0009-0068-8582"
-version: "v1.1"
+version: "v3"
 license: Apache-2.0
 repository-code: "https://github.com/TimurAutomation/recursive-perforated-graphs"
 preferred-citation:
@@ -16,6 +16,6 @@ preferred-citation:
     - family-names: Bakhodirkhodzhaev
       given-names: Timur
       orcid: "https://orcid.org/0009-0009-0068-8582"
-  version: "v1.1"
-  doi: "10.5281/zenodo.25027697"
-  url: "https://doi.org/10.5281/zenodo.25027697"
+  version: "v3"
+  doi: "10.5281/zenodo.25116925"
+  url: "https://doi.org/10.5281/zenodo.25116925"

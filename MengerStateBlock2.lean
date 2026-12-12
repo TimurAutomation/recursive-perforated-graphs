@@ -1,4 +1,9 @@
-import MengerStates
+module
+
+public import MengerStates
+
+@[expose] public section
+
 namespace MengerDomination
 set_option maxRecDepth 100000
 set_option maxHeartbeats 8000000

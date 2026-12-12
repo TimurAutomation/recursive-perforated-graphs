@@ -1,4 +1,9 @@
-import HallOriginal
+module
+
+public import HallOriginal
+
+@[expose] public section
+
 namespace RecursivePerforated.FixedCorner
 open RecursivePerforated.Geometry RecursivePerforated.General
 

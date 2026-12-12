@@ -1,5 +1,10 @@
-import HallGeometry
-import HallClauses
+module
+
+public import HallGeometry
+public import HallClauses
+
+@[expose] public section
+
 namespace RecursivePerforated.FixedCorner
 open RecursivePerforated.Geometry RecursivePerforated.General
 

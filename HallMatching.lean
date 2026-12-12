@@ -1,6 +1,11 @@
-import HallBudget
-import Mathlib.Combinatorics.Hall.Finite
-import Mathlib.Data.Finset.Sum
+module
+
+public import HallBudget
+public import Mathlib.Combinatorics.Hall.Finite
+public import Mathlib.Data.Finset.Sum
+
+@[expose] public section
+
 namespace RecursivePerforated.FixedCorner
 variable {R L : Type*} [Fintype R] [Fintype L] [DecidableEq R] [DecidableEq L]
 

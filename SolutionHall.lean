@@ -1,6 +1,11 @@
-import HallSpec
-import HallSets
-import Mathlib.Data.Nat.Find
+module
+
+public import HallSpec
+public import HallSets
+public import Mathlib.Data.Nat.Find
+
+@[expose] public section
+
 namespace RecursivePerforated.FixedCorner.Specification
 open RecursivePerforated.Geometry RecursivePerforated.General RecursivePerforated.FixedCorner
 

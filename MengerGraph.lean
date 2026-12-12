@@ -1,4 +1,9 @@
-import MengerLocal
+module
+
+public import MengerLocal
+
+@[expose] public section
+
 namespace MengerDomination
 open scoped BigOperators
 set_option maxRecDepth 10000

@@ -1,4 +1,9 @@
-import MengerCoordinates
+module
+
+public import MengerCoordinates
+
+@[expose] public section
+
 namespace MengerDomination
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1500000

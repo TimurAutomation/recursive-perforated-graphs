@@ -1,5 +1,10 @@
-import HallDualSpec
-import SolutionHall
+module
+
+public import HallDualSpec
+public import SolutionHall
+
+@[expose] public section
+
 namespace RecursivePerforated.FixedCorner.Specification
 open RecursivePerforated.Geometry RecursivePerforated.General RecursivePerforated.FixedCorner
 
