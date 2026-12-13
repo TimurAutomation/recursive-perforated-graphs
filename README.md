@@ -14,13 +14,13 @@ For the finite Menger voxel graphs G_n, defined by ternary digit restrictions an
 
 ## Main results
 
-### 1. Fixed-corner matching in perforated grids
+### 1. Exact fixed-corner domination extensions on perforated square grids
 
 [Theorem 1 and proof](Article.en.pdf#page=2) · [Formal proof](FinalHall.lean) · [Statement](ChallengeHall.lean) · [Finite controls](certificates/hall/junction-hall-independent.json).
 
 For every finite coarse mask H of eight-point rings with Manhattan adjacency, and a feasible fixed corner label C, the exact cost of the best extension is |C| + f + ν(J), where f counts forced selected ports and ν(J) is a maximum matching in the bipartite free implication-reachability graph. Independent mode additionally requires independent junction choices and consistent forced closures. Minimizing over all labels yields both global domination numbers. The minimum gap is the minimum, over labels, of the ordinary excess above its optimum plus the independent penalty; equality holds exactly at an ordinary-optimal label with zero independent penalty. The remaining outer label optimization need not be polynomial. See the continuation of Section 2 for the exact all-integer budget equivalence and gap formula.
 
-### 2. All-level Menger domination
+### 2. Exact domination and independent domination of finite Menger graphs
 
 [Theorem 2 and proof](Article.en.pdf#page=4) · [Formal proof](SolutionMenger.lean) · [Statement](ChallengeMenger.lean) · [Weight certificate](certificates/menger/menger-exact-all-level.json).
 
@@ -28,9 +28,9 @@ For the discrete graph of retained ternary voxels with face adjacency, γ(G_n) =
 
 ## Changes from the previous version
 
-Standalone Challenge and Solution module-system verification, regenerated exact proof exports and rejection controls; the mathematical statements are unchanged.
+This editorial revision clarifies theorem titles, typography, bibliography and proof navigation; all mathematical statements and retained formal evidence are unchanged.
 
-[Previous version (v1.1)](https://doi.org/10.5281/zenodo.25027697).
+[Immediate predecessor (v3)](https://doi.org/10.5281/zenodo.25116925). Earlier release: [v1.1](https://doi.org/10.5281/zenodo.25027697).
 
 ## Reproducibility
 
