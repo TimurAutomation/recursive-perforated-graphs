@@ -7,7 +7,7 @@ Lean 4.36.0; Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. The source-lock.j
 | hall | RecursivePerforated.FixedCorner.Specification.main | [FinalHall.lean](FinalHall.lean) | [ChallengeHall.lean](ChallengeHall.lean) |
 | menger | MengerDomination.Specification.main | [SolutionMenger.lean](SolutionMenger.lean) | [ChallengeMenger.lean](ChallengeMenger.lean) |
 
-The exact accepted proof exports and rejection controls are in Proof-Exports.zip and Verification-Replay.zip, with SHA-256 bindings in verification-replay.json. Both configured kernels accepted all 2 positive comparison groups (2 declarations); all 4 negative controls rejected. No independent human peer review or external registry acceptance is asserted.
+The exact accepted proof exports and rejection controls are in Proof-Exports.zip and Verification-Replay.zip, with SHA-256 bindings in verification-replay.json. Both configured kernels accepted all 2 positive comparison groups (2 declarations); all 4 negative controls rejected.
 
 From a fresh extraction, run:
 

@@ -34,7 +34,7 @@ This editorial revision clarifies theorem titles, typography, bibliography and p
 
 ## Reproducibility
 
-Lean 4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. The source-lock.json file binds all 37 source modules. Run lake build with the pinned dependency lock. The library includes two intentionally admitted standalone statement oracles; neither is imported by a solution root, and the negative fixtures are excluded. A successful build alone is not proof acceptance. See [formal verification instructions](REPRODUCIBILITY.md) for proof exports, comparison configuration, independent certificate checks and source attribution. The accepted formal and independent comparator checks are distinct from human peer review.
+Lean 4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. The source-lock.json file binds all 37 source modules. Run lake build with the pinned dependency lock. The library includes two intentionally admitted standalone statement oracles; neither is imported by a solution root, and the negative fixtures are excluded. A successful build alone is not proof acceptance. See [formal verification instructions](REPRODUCIBILITY.md) for proof exports, comparison configuration, independent certificate checks and source attribution.
 
 ## Rights and AI assistance
 
