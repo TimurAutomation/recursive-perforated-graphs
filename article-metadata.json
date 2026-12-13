@@ -1,7 +1,7 @@
 {
   "unified": {
     "title": "Domination in Perforated and Recursive Graphs",
-    "version": "v3",
+    "version": "3.0.1",
     "authors": [
       {
         "name": "Timur Bakhodirkhodzhaev",
@@ -55,14 +55,15 @@
       "05C70",
       "05C85"
     ],
-    "version_delta": "Technical revision of the previously published v1.1: standalone module-system verification and regenerated exact proof exports and rejection controls. The mathematical statements and proofs are unchanged.",
+    "version_delta": "Editorial typography, page flow, bibliography and attribution; mathematical statements and proofs unchanged.",
     "previous_version": {
-      "version": "v1.1",
-      "doi": "10.5281/zenodo.25027697"
+      "version": "v3",
+      "doi": "10.5281/zenodo.25116925",
+      "url": "https://doi.org/10.5281/zenodo.25116925"
     },
     "pages": 6,
-    "doi": "10.5281/zenodo.25116925",
-    "manuscript_date": "2026-12-12",
+    "doi": "10.5281/zenodo.25151795",
+    "manuscript_date": "2026-12-13",
     "manuscript_date_type": "revision"
   }
 }

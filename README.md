@@ -1,6 +1,6 @@
 # Domination in Perforated and Recursive Graphs
 
-Timur Bakhodirkhodzhaev · [ORCID](https://orcid.org/0009-0009-0068-8582) · Manuscript revision: 12 December 2026 · v3 · [DOI: 10.5281/zenodo.25116925](https://doi.org/10.5281/zenodo.25116925)
+Timur Bakhodirkhodzhaev · [ORCID](https://orcid.org/0009-0009-0068-8582) · Manuscript revision: 13 December 2026 · 3.0.1 · [DOI](https://doi.org/10.5281/zenodo.25151795)
 
 [Full article](Article.en.pdf) · [LaTeX source](Article.en.tex) · [Source repository](https://github.com/TimurAutomation/recursive-perforated-graphs)
 
@@ -22,7 +22,7 @@ For every finite coarse mask H of eight-point rings with Manhattan adjacency, an
 
 ### 2. All-level Menger domination
 
-[Theorem 2 and proof](Article.en.pdf#page=3) · [Formal proof](SolutionMenger.lean) · [Statement](ChallengeMenger.lean) · [Weight certificate](certificates/menger/menger-exact-all-level.json).
+[Theorem 2 and proof](Article.en.pdf#page=4) · [Formal proof](SolutionMenger.lean) · [Statement](ChallengeMenger.lean) · [Weight certificate](certificates/menger/menger-exact-all-level.json).
 
 For the discrete graph of retained ternary voxels with face adjacency, γ(G_n) = i(G_n) = 6 for n = 1, and γ(G_n) = i(G_n) = 4 × 20^(n−1) + 4 for every integer n ≥ 2. An explicit independent construction attains the unrestricted lower bound from a weighted packing certificate and the all-level local reduction. The formula is not inferred by extrapolation.
 
@@ -41,3 +41,7 @@ Lean 4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. The source-loc
 Original manuscript CC BY 4.0; original software Apache-2.0, to the extent rights are held. See [licensing](LICENSING.md) and [third-party notices](THIRD-PARTY-NOTICES.md).
 
 This work was carried out with substantial assistance from GPT-6.2.
+
+## Revision history
+
+[Previous version v3](https://doi.org/10.5281/zenodo.25116925). This editorial revision improves attribution, typography, and proof navigation; the mathematical results are unchanged.
