@@ -64,6 +64,12 @@
     "pages": 6,
     "doi": "10.5281/zenodo.25151795",
     "manuscript_date": "2026-12-13",
-    "manuscript_date_type": "revision"
+    "manuscript_date_type": "revision",
+    "discovery": {
+      "scholar": {
+        "landing_url_planned": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/",
+        "pdf_url_planned": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/Article.en.pdf"
+      }
+    }
   }
 }
